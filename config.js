@@ -1,0 +1,1 @@
+export const config={apiKey:'AIzaSyAg-rkNLBJnSbG36uJoPu2XyCg_vwlanHs',authDomain:'agcc-auction-database.firebaseapp.com',databaseURL:'https://agcc-auction-database-default-rtdb.firebaseio.com',projectId:'agcc-auction-database',appId:'1:833221986294:web:f9d446048a607fd28d29d7'};
