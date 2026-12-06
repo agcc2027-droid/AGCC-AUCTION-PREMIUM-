@@ -7,3 +7,5 @@ AGCC AUCTION PRO 2027
 6. Test with sample players before real event. Firebase rules must be installed manually; no live account access or OBS testing was performed. 
 
 Compact update: three-dot menu, compact auction controls, player result correction. Finish active bidding before correcting results. Back up before deployment. No rules or configuration changes.
+
+Sound & Theme update: team click places first base bid, then increments for a different team. All-team budget is initial allocation, purchases preserved. Select independent themes in Broadcast Studio; existing URLs remain unchanged. Audio files are synthetic English announcements; celebration is synthesized applause-like noise and fanfare, not a recorded crowd. Enable sound in projector browser; OBS may require browser-source audio settings. Use only one output to avoid echo. No new database rules required if existing rules match included file. Live Firebase and OBS integration must be tested before event.
