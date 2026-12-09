@@ -90,5 +90,8 @@ $('welcomeOpen20').onclick=()=>{if(!state?.settings||!tournament)return alert('O
 $('welcomeClose20').onclick=()=>$('welcomeDialog20').close();
 $('welcomeSave20').onclick=async()=>{let urls=$('welcomeUrls20').value.split(/\n/).map(x=>x.trim()).filter(Boolean),logo=$('welcomeLogo20').value.trim(),music=$('welcomeMusic20').value.trim();if([...urls,logo,music].filter(Boolean).some(x=>!url(x)))return alert('Use valid HTTPS URLs');let w={mode:$('welcomeMode20').value,source:$('welcomeSource20').value,selected:[...$('welcomePick20').selectedOptions].map(x=>x.value),urls,logo,music,speed:+$('welcomeSpeed20').value,camera:$('welcomeCamera20').checked,hammer:$('welcomeHammer20').checked};if(await change(s=>{s.settings.welcome20=w},false))$('welcomeDialog20').close()};
 
-import {setupBreakAdmin} from './break-admin-v24.js';
+import {setupBreakAdmin} from './break-admin-v24.js?v=25';
 setupBreakAdmin({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament,esc,url});
+
+import {setupManagement25} from './management-admin-v25.js';
+setupManagement25({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament});
