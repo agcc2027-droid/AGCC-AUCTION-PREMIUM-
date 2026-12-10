@@ -95,3 +95,6 @@ setupBreakAdmin({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament,
 
 import {setupManagement25} from './management-admin-v25.js';
 setupManagement25({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament});
+
+import {setupOverview27} from './overview-v27.js';
+setupOverview27({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament});
