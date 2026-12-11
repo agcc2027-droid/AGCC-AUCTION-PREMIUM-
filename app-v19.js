@@ -86,9 +86,11 @@ boot();
 
 for(let f of ['screen','obsScreen']){let root=document.getElementById(f+'ShowcaseRoot');showcaseControls(root,f)}syncShowcase();
 
-$('welcomeOpen20').onclick=()=>{if(!state?.settings||!tournament)return alert('Open a tournament first');let w=state.settings.welcome20||{};$('welcomeMode20').value=w.mode||'both';$('welcomeSource20').value=w.source||'auto';$('welcomeUrls20').value=(w.urls||[]).join('\n');$('welcomeLogo20').value=w.logo||'';$('welcomeMusic20').value=w.music||'';$('welcomeSpeed20').value=w.speed||3;$('welcomeCamera20').checked=w.camera!==false;$('welcomeHammer20').checked=w.hammer!==false;let pick=$('welcomePick20');pick.replaceChildren();for(let [kind,items] of [['logo',teams(state)],['player',players(state)]])for(let [k,v] of items){let src=kind==='logo'?v.logo:v.photo;if(!src)continue;let opt=new Option(kind+' · '+v.name,kind+':'+src);opt.selected=(w.selected||[]).includes(opt.value);pick.add(opt)}$('navmenu').hidden=true;$('welcomeDialog20').showModal()};
+let welcomeSlot28='welcome20';
+function openWelcome28(slot){welcomeSlot28=slot;if(!state?.settings||!tournament)return alert('Open a tournament first');let w=state.settings[slot]||state.settings.welcome20||{};$('welcomeTitle28').value=w.title||'';$('welcomeFoot28').value=w.footer||'';$('welcomeMode20').value=w.mode||'both';$('welcomeSource20').value=w.source||'auto';$('welcomeUrls20').value=(w.urls||[]).join('\n');$('welcomeLogo20').value=w.logo||'';$('welcomeMusic20').value=w.music||'';$('welcomeSpeed20').value=w.speed||3;$('welcomeCamera20').checked=w.camera!==false;$('welcomeHammer20').checked=w.hammer!==false;let pick=$('welcomePick20');pick.replaceChildren();for(let [kind,items] of [['logo',teams(state)],['player',players(state)]])for(let [k,v] of items){let src=kind==='logo'?v.logo:v.photo;if(!src)continue;let opt=new Option(kind+' · '+v.name,kind+':'+src);opt.selected=(w.selected||[]).includes(opt.value);pick.add(opt)}$('navmenu').hidden=true;$('welcomeDialog20').showModal()}
+$('welcomeOpen20').onclick=()=>openWelcome28('welcome20');$('welcomeOpen28').onclick=()=>openWelcome28('welcome28');
 $('welcomeClose20').onclick=()=>$('welcomeDialog20').close();
-$('welcomeSave20').onclick=async()=>{let urls=$('welcomeUrls20').value.split(/\n/).map(x=>x.trim()).filter(Boolean),logo=$('welcomeLogo20').value.trim(),music=$('welcomeMusic20').value.trim();if([...urls,logo,music].filter(Boolean).some(x=>!url(x)))return alert('Use valid HTTPS URLs');let w={mode:$('welcomeMode20').value,source:$('welcomeSource20').value,selected:[...$('welcomePick20').selectedOptions].map(x=>x.value),urls,logo,music,speed:+$('welcomeSpeed20').value,camera:$('welcomeCamera20').checked,hammer:$('welcomeHammer20').checked};if(await change(s=>{s.settings.welcome20=w},false))$('welcomeDialog20').close()};
+$('welcomeSave20').onclick=async()=>{let urls=$('welcomeUrls20').value.split(/\n/).map(x=>x.trim()).filter(Boolean),logo=$('welcomeLogo20').value.trim(),music=$('welcomeMusic20').value.trim();if([...urls,logo,music].filter(Boolean).some(x=>!url(x)))return alert('Use valid HTTPS URLs');let w={mode:$('welcomeMode20').value,source:$('welcomeSource20').value,selected:[...$('welcomePick20').selectedOptions].map(x=>x.value),urls,logo,music,speed:+$('welcomeSpeed20').value,camera:$('welcomeCamera20').checked,hammer:$('welcomeHammer20').checked};if(await change(s=>{s.settings[welcomeSlot28]={...w,title:$('welcomeTitle28').value.trim(),footer:$('welcomeFoot28').value.trim()}},false))$('welcomeDialog20').close()};
 
 import {setupBreakAdmin} from './break-admin-v24.js?v=25';
 setupBreakAdmin({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament,esc,url});
@@ -98,3 +100,6 @@ setupManagement25({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournamen
 
 import {setupOverview27} from './overview-v27.js';
 setupOverview27({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament});
+
+import {setupVideo28} from './video-v28.js';
+setupVideo28({get:()=>state,save:fn=>change(fn,false),ready:()=>!!tournament});
