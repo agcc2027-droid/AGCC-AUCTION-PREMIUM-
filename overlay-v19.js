@@ -1,4 +1,4 @@
-import {showWel,stopWel} from './wel-v33.js?v=33';
+import {showWel,stopWel} from './wel-v33.js?v=34';
 import {entryConfig,entryMusic,stopEntryMusic,retryEntryMusic,renderEntry,chooseEntry,goldenEntry30} from './entry-v31.js?v=33';
 import {renderOverview27,stopOverview27} from './overview-v27.js';
 import {renderBreak24,stopBreak24} from './break-v24.js?v=25';
