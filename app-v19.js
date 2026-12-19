@@ -1,3 +1,4 @@
+import {defaults42} from './circular-v42.js?v=42';
 import {entryKeys,entryConfig,entryMusic,stopEntryMusic,renderEntry,goldenEntry30} from './entry-v31.js?v=36';
 import {playSound,unlockSound} from './sound.js';
 import {config} from './config.js';
@@ -123,3 +124,13 @@ async function wsave(field){if(!wcommit())return;let music=w('Music').value.trim
 $('photoOpen35').onclick=()=>{if(!tournament)return alert('Open tournament first');$('navmenu').hidden=true;let d=document.createElement('dialog');d.innerHTML='<h2>Photo Effects</h2>'+['live','players','entry','welcome','welcome2','welentry','squad','management'].map(k=>`<label>${k}<select data-photo35="${k}">${['original','fade','particles','ring','smoke'].map(v=>`<option ${v===(state.settings.photo35?.[k]||'particles')?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')+'<button id="savePhoto35">Save</button><button id="closePhoto35">Close</button>';document.body.append(d);d.showModal();d.querySelector('#closePhoto35').onclick=()=>d.close();d.onclose=()=>d.remove();d.querySelector('#savePhoto35').onclick=async()=>{let q=Object.fromEntries([...d.querySelectorAll('select')].map(e=>[e.dataset.photo35,e.value]));if(await change(s=>{s.settings.photo35=q},false))d.close()}};
 
 $('welEffect36').onchange=$('welCommon36').onchange=$('welBottom36').onchange=()=>{if(!w('PreviewBox').hidden){stopEntryMusic();wp(false)}};
+
+// V42: one settings object, published via the existing broadcast transaction.
+const fields42=[['outer','Outer Ring Text','text'],['inner','Inner Ring Text','text'],['custom','Additional Custom Text','text'],['outerColor','Outer Ring Color','color'],['innerColor','Inner Ring Color','color'],['textColor','Custom Text Color','color'],['textSize','Custom Text Size (px)','number',16,80],['textPosition','Custom Text Position','select'],['speed','Ring Rotation Speed','number',1,10],['showCustom','Show Custom Text','checkbox'],['rotate','Rotate Rings','checkbox'],['dynamic','Use Highest Bidder Color (Live)','checkbox'],['flash','Bid Flash (Live)','checkbox'],['shake','Vibration','checkbox']];
+let circularDraft42={},circularSlot42='live';
+function capture42(){let q={};for(const [k,,type] of fields42){const el=$('c42_'+k);if(!el)continue;q[k]=type==='checkbox'?el.checked:type==='number'?Number(el.value):el.value;}circularDraft42[circularSlot42]=q;}
+function form42(){let q={...defaults42,...(circularSlot42==='welcome'?{outerColor:'#a72b5b',innerColor:'#1799b7'}:{}),...circularDraft42[circularSlot42]};$('circularFields42').innerHTML=fields42.map(([k,label,type,min,max])=>`<label>${label}${type==='select'?'<select id="c42_'+k+'">'+['top','bottom','left','right'].map(v=>'<option value="'+v+'">'+v+'</option>').join('')+'</select>':`<input id="c42_${k}" type="${type}" ${type==='number'?`min="${min}" max="${max}"`:''} ${type==='text'?'maxlength="80"':''}>`}</label>`).join('');for(const [k,,type] of fields42){const el=$('c42_'+k);if(type==='checkbox')el.checked=q[k];else el.value=q[k];}}
+$('circularOpen42').onclick=()=>{if(!tournament)return alert('Open a tournament first');circularDraft42=clean(state.settings.circular42||{});circularSlot42='live';$('circularSlot42').value='live';form42();$('navmenu').hidden=true;$('circularDialog42').showModal();};
+$('circularSlot42').onchange=e=>{capture42();circularSlot42=e.target.value;form42();};
+$('circularClose42').onclick=()=>$('circularDialog42').close();
+$('circularSave42').onclick=async()=>{if(!$('c42_textSize').reportValidity()||!$('c42_speed').reportValidity())return;capture42();if(await change(s=>{s.settings.circular42=clean(circularDraft42)},false))$('circularDialog42').close();};
