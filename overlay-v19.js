@@ -5,7 +5,7 @@ import {renderOverview27,stopOverview27} from './overview-v27.js';
 import {renderBreak24,stopBreak24} from './break-v24.js?v=25';
 import {renderV23} from './broadcast-v23.js';
 import {holo,stopHolo,ipl,biddingHolo} from './hologram-v22.js';
-import {welcomeArena,stopWelcome} from './welcome-v20.js?v=43';
+import {welcomeArena,stopWelcome} from './welcome-v20.js?v=44';
 import {playSound,unlockSound} from './sound.js';
 import {config} from './config.js';const $=x=>document.getElementById(x),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pic=s=>{try{let u=new URL(s);return u.protocol==='https:'?`<img src="${esc(u.href)}">`:''}catch{return ''}},money=n=>'₹'+Number(n||0).toLocaleString('en-IN');let music=null, breakWanted=false, breakSettings={}, localMuted=false, blocked=false, playingRequest=false;
 const soundButton=$('audioEnable');
